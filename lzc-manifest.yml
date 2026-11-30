@@ -1,0 +1,15 @@
+application:
+  subdomain: homeassistant
+  background_task: true
+  routes:
+    - /=http://homeassistant.iamxiaoe.lzcapp.homeassistant.lzcapp:8123
+services:
+  homeassistant:
+    # upstream: ghcr.io/home-assistant/home-assistant:2026.11.3@sha256:24e541ddae5818bf8eb27898b9ba00d0c344a655aa5097e9e9bd4b19356be847
+    image: registry.lazycat.cloud/peter/home-assistant/home-assistant:a7c64f29a41617a1
+    network_mode: host
+    privileged: true
+    binds:
+      - /lzcapp/var/homeassistant:/config
+    entrypoint: /bin/sh
+    command: -ec 'exec python3 /lzcapp/pkg/content/startup.py'
