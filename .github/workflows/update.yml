@@ -26,6 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -B -m unittest discover -s tests -v
+      - run: node --test tests/login.test.cjs
   update:
     needs: validate
     permissions:

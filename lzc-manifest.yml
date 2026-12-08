@@ -3,12 +3,92 @@ application:
   background_task: true
   routes:
     - /=http://homeassistant.iamxiaoe.lzcapp.homeassistant.lzcapp:8123
+  injects:
+  - id: lazycat-file-bridge
+    'on': request
+    auth_required: true
+    when:
+    - /__lazycat_file_bridge/*
+    do:
+    - params:
+        appDomain: '{{ .S.AppDomain }}'
+        boxDomain: '{{ .S.BoxDomain }}'
+      src: |
+        const bridgePrefix = "/__lazycat_file_bridge";
+        const requestHost = String(ctx.request.host || "")
+          .split(":")[0]
+          .toLowerCase();
+        const appHost = String(ctx.params.appDomain).toLowerCase();
+        const boxDomain = String(ctx.params.boxDomain).toLowerCase();
+        const method = String(ctx.request.method || "").toUpperCase();
+
+        if (
+          requestHost !== appHost ||
+          !appHost.endsWith("." + boxDomain) ||
+          !["GET", "HEAD", "PUT"].includes(method)
+        ) {
+          ctx.response.send(
+            ["GET", "HEAD", "PUT"].includes(method) ? 400 : 405,
+            "Invalid LazyCat file bridge request",
+          );
+          return;
+        }
+
+        const fileOrigin = "https://file." + boxDomain;
+        const targetPath =
+          "/files/home" + ctx.request.path.slice(bridgePrefix.length);
+
+        ctx.headers.del("Origin");
+        ctx.headers.del("Referer");
+        ctx.proxy.to(fileOrigin, {
+          path: targetPath,
+          query: ctx.request.raw_query,
+          use_target_host: true,
+          timeout_ms: 120000,
+          on_fail: "error",
+        });
+  - id: open-save-chooser
+    'on': browser
+    when:
+    - /*
+    do:
+    - src: file:///lzcapp/pkg/content/lazycat-injects/lzc-file-chooser-inject.js
+      params:
+        diskRoot: /_lzc/files/home
+        fileBridgeRoot: /__lazycat_file_bridge
+        fallbackMime: application/octet-stream
+        locale: auto
+        hooks:
+          fileSystemAccess: true
+          fileInput: true
+          downloadAnchor: true
+  - id: ha-login-tools
+    'on': browser
+    auth_required: true
+    when:
+    - /auth/authorize
+    do:
+    - src: file:///lzcapp/pkg/content/lazycat-injects/ha-login.js
+  - id: ha-remember-selected-login
+    'on': request
+    auth_required: true
+    when:
+    - /auth/login_flow/*
+    do:
+    - src: file:///lzcapp/pkg/content/lazycat-injects/ha-remember.js
+  - id: ha-confirm-selected-login
+    'on': response
+    auth_required: true
+    when:
+    - /auth/login_flow/*
+    do:
+    - src: file:///lzcapp/pkg/content/lazycat-injects/ha-confirm.js
 services:
   homeassistant:
     # upstream: ghcr.io/home-assistant/home-assistant:2026.11.3@sha256:24e541ddae5818bf8eb27898b9ba00d0c344a655aa5097e9e9bd4b19356be847
     image: registry.lazycat.cloud/peter/home-assistant/home-assistant:a7c64f29a41617a1
     network_mode: host
-    privileged: true
+    netadmin: true
     binds:
       - /lzcapp/var/homeassistant:/config
     entrypoint: /bin/sh

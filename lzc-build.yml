@@ -5,4 +5,13 @@ pkgout: ./dist
 buildscript: |
   set -eu
   python3 -B -m unittest discover -s tests
+  node --test tests/login.test.cjs
   bash scripts/test-image.sh
+compose_override:
+  services:
+    homeassistant:
+      cap_add:
+        - NET_ADMIN
+        - NET_RAW
+      volumes:
+        - /run/dbus:/run/dbus:ro

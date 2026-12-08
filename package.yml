@@ -1,5 +1,5 @@
 package: iamxiaoe.lzcapp.homeassistant
-version: 2026.11.3
+version: 2026.11.4
 name: HomeAssistant
 description: Home Assistant for Lazycat MicroServer
 license: MIT
@@ -12,8 +12,12 @@ locales:
   en-US:
     name: HomeAssistant
     description: Home Assistant smart home platform
+min_os_version: 1.5.0
 permissions:
   required:
     - net.internet
     - net.lan
     - net.host
+    - compose.override
+  optional:
+    - document.write
