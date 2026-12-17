@@ -15,6 +15,10 @@ on:
         description: 修复后重试被拒绝的版本
         type: boolean
         default: false
+      force-rebuild:
+        description: 适配代码修复后为同一上游版本重新打包
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -40,4 +44,5 @@ jobs:
       enable-qemu: false
       dry-run: ${{ github.event_name == 'push' || inputs.dry-run || false }}
       retry-rejected: ${{ github.event_name == 'workflow_dispatch' && inputs.retry-rejected || false }}
+      force-rebuild: ${{ github.event_name == 'workflow_dispatch' && inputs.force-rebuild || false }}
     secrets: inherit
