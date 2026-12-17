@@ -1,5 +1,5 @@
 package: iamxiaoe.lzcapp.homeassistant
-version: 2026.11.4
+version: 2026.12.2
 name: HomeAssistant
 description: Home Assistant for Lazycat MicroServer
 license: MIT

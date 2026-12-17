@@ -1,23 +1,126 @@
 version: 2
 source:
     kind: git
-    version: 2026.11.3
-    ref: refs/tags/2026.11.3
-    revision: 92da9f154079459b9e547126f9bd9fce726de16a
-    tag: 2026.11.3
-fingerprint: sha256:bdffe28497b94619a49dbe40389b0043842ab9396ea68a69509a4b31d06986ac
-status: submitted
+    version: 2026.12.2
+    ref: refs/tags/2026.12.2
+    revision: 9bb855bb1b7c3ac0427c71e3f6a77af9b6a27dcd
+    tag: 2026.12.2
+fingerprint: sha256:fa6275a0032df6e96fc27af3a4de9e4197cf6f35e9a02d4c3247f68523c5313c
+status: packaged
 images:
     - id: homeassistant
-      source_ref: ghcr.io/home-assistant/home-assistant:2026.11.3@sha256:24e541ddae5818bf8eb27898b9ba00d0c344a655aa5097e9e9bd4b19356be847
-      source_digest: sha256:24e541ddae5818bf8eb27898b9ba00d0c344a655aa5097e9e9bd4b19356be847
-      runtime_ref: registry.lazycat.cloud/peter/home-assistant/home-assistant:a7c64f29a41617a1
+      source_ref: ghcr.io/home-assistant/home-assistant:2026.12.2@sha256:43ce996bc9aa97a742da4b48b864875d2c8254cf2ff5836abbcb091ed9e629ac
+      source_digest: sha256:43ce996bc9aa97a742da4b48b864875d2c8254cf2ff5836abbcb091ed9e629ac
+      runtime_ref: registry.lazycat.cloud/peter/home-assistant/home-assistant:dc002b27695068bd
 application:
     package: iamxiaoe.lzcapp.homeassistant
-    version: 2026.11.3
-    lpk_sha256: d3077c90427ce526f489ce7c5b4163a36ff01de8e8e10ed8405c545778cc766b
-    changelog: 升级 Home Assistant Core 至 2026.11.3。覆盖安装保留原账号、配置、自动化及历史数据库；修复旧版初始化可能覆盖用户配置的问题。新增懒猫网盘与本地文件选择，支持导出备份。内置账号支持按懒猫用户选择记住登录，继续使用 Home Assistant 原有双因素认证。
-packaged_at: 2026-11-30T07:54:47.49064Z
+    version: 2026.12.2
+    lpk_sha256: 160496786dd9f4aa7590c91199856f2142ea8cf69584733e70d4645a35503c72
+    changelog: |-
+        Upstream 2026.12.2
+        - Fix deprecated climate attribute use in Fujitsu Infrared ([@epenet] - [#197385]) ([fujitsu_infrared docs])
+        - Bump onvif_parsers to 3.3.1 ([@jterrace] - [#195187]) ([onvif docs]) (dependency)
+        - Fix Minut Point device version fields ([@BookCatKid] - [#196774]) ([point docs])
+        - Bump aiohpprinter to 3.8.0 ([@chemelli74] - [#197200]) ([hp_printer docs]) (dependency)
+        - Bump pysmlight to v0.6.3 ([@tl-sl] - [#196942]) ([smlight docs]) (dependency)
+        - Bump sense-energy to 0.15.1 ([@kbickar] - [#197034]) ([emulated_kasa docs]) ([sense docs]) (dependency)
+        - Bump aioanylist to 1.0.4 ([@BookCatKid] - [#196987]) ([any_list docs]) (dependency)
+        - Update aioairzone to v1.1.2 ([@Noltari] - [#195359]) ([airzone docs]) (dependency)
+        - Bump aioairzone to 1.1.3 ([@Noltari] - [#196124]) ([airzone docs]) (dependency)
+        - Update aioairzone to v1.2.0 ([@Noltari] - [#196835]) ([airzone docs]) (dependency)
+        - Update aioairzone to v1.2.1 ([@Noltari] - [#197325]) ([airzone docs]) (dependency)
+        - Fix deprecated water heater attribute use in Google Assistant ([@epenet] - [#197384]) ([google_assistant docs])
+        - Don't cancel pending Google sync when sending a notification ([@javitonino] - [#197514]) ([google_assistant docs])
+        - Bump onedrive-personal-sdk to 0.2.1 ([@zweckj] - [#197546]) ([onedrive docs]) ([onedrive_for_business docs]) (dependency)
+        - Bump aioamazondevices to 18.1.0 ([@chemelli74] - [#197549]) ([alexa_devices docs]) (dependency)
+        - Bump aiowebdav2 to 1.0.4 ([@jpbede] - [#197570]) ([webdav docs]) (dependency)
+        - Try to resync devices on 404 when reporting state ([@javitonino] - [#197513]) ([cloud docs])
+        - Bump asusrouter to 1.21.4 ([@Vaskivskyi] - [#197333]) ([asuswrt docs])
+        - Bump aiohpprinter to 3.9.0 ([@chemelli74] - [#197695]) ([hp_printer docs]) (dependency)
+        - Bump midea-local to 15.5.0 ([@chemelli74] - [#197694]) ([midea docs]) (dependency)
+        - Bump aiovitesy to 1.4.9 ([@chemelli74] - [#197692]) ([vitesy docs]) (dependency)
+        - Bump aiocomelit to 3.0.2 ([@chemelli74] - [#197693]) ([comelit docs]) (dependency)
+        - Use own client session in MELCloud Home ([@erwindouna] - [#197682]) ([melcloud_home docs])
+        - Default zero ESPHome voice volume_multiplier to 1.0 ([@TrueWLAN] - [#194857]) ([esphome docs])
+        - Stop tracking a deleted disabled MQTT entity ([@jbouwh] - [#197678]) ([mqtt docs])
+        - Update MQTT entity discovery data only after an accepted update ([@jbouwh] - [#197679]) ([mqtt docs])
+        - Fix laundrify reauth flow not storing the new access token ([@xLarry] - [#197405]) ([laundrify docs])
+        - Fix MQTT device discovery skipping components after a queued update ([@jbouwh] - [#197663]) ([mqtt docs])
+        - Keep the MQTT device while it has disabled entities ([@jbouwh] - [#197676]) ([mqtt docs])
+        - Bump aioamazondevices to 18.1.2 ([@chemelli74] - [#197764]) ([alexa_devices docs]) (dependency)
+        - Use meteorjson as a drop-in replacement for orjson ([@frenck] - [#197772]) (dependency)
+
+        [#194857]: https://github.com/home-assistant/core/pull/194857
+        [#195187]: https://github.com/home-assistant/core/pull/195187
+        [#195359]: https://github.com/home-assistant/core/pull/195359
+        [#196124]: https://github.com/home-assistant/core/pull/196124
+        [#196774]: https://github.com/home-assistant/core/pull/196774
+        [#196835]: https://github.com/home-assistant/core/pull/196835
+        [#196942]: https://github.com/home-assistant/core/pull/196942
+        [#196987]: https://github.com/home-assistant/core/pull/196987
+        [#197034]: https://github.com/home-assistant/core/pull/197034
+        [#197200]: https://github.com/home-assistant/core/pull/197200
+        [#197325]: https://github.com/home-assistant/core/pull/197325
+        [#197333]: https://github.com/home-assistant/core/pull/197333
+        [#197384]: https://github.com/home-assistant/core/pull/197384
+        [#197385]: https://github.com/home-assistant/core/pull/197385
+        [#197405]: https://github.com/home-assistant/core/pull/197405
+        [#197513]: https://github.com/home-assistant/core/pull/197513
+        [#197514]: https://github.com/home-assistant/core/pull/197514
+        [#197546]: https://github.com/home-assistant/core/pull/197546
+        [#197549]: https://github.com/home-assistant/core/pull/197549
+        [#197570]: https://github.com/home-assistant/core/pull/197570
+        [#197663]: https://github.com/home-assistant/core/pull/197663
+        [#197676]: https://github.com/home-assistant/core/pull/197676
+        [#197678]: https://github.com/home-assistant/core/pull/197678
+        [#197679]: https://github.com/home-assistant/core/pull/197679
+        [#197682]: https://github.com/home-assistant/core/pull/197682
+        [#197692]: https://github.com/home-assistant/core/pull/197692
+        [#197693]: https://github.com/home-assistant/core/pull/197693
+        [#197694]: https://github.com/home-assistant/core/pull/197694
+        [#197695]: https://github.com/home-assistant/core/pull/197695
+        [#197764]: https://github.com/home-assistant/core/pull/197764
+        [#197772]: https://github.com/home-assistant/core/pull/197772
+        [@BookCatKid]: https://github.com/BookCatKid
+        [@Noltari]: https://github.com/Noltari
+        [@TrueWLAN]: https://github.com/TrueWLAN
+        [@Vaskivskyi]: https://github.com/Vaskivskyi
+        [@chemelli74]: https://github.com/chemelli74
+        [@epenet]: https://github.com/epenet
+        [@erwindouna]: https://github.com/erwindouna
+        [@frenck]: https://github.com/frenck
+        [@javitonino]: https://github.com/javitonino
+        [@jbouwh]: https://github.com/jbouwh
+        [@jpbede]: https://github.com/jpbede
+        [@jterrace]: https://github.com/jterrace
+        [@kbickar]: https://github.com/kbickar
+        [@tl-sl]: https://github.com/tl-sl
+        [@xLarry]: https://github.com/xLarry
+        [@zweckj]: https://github.com/zweckj
+        [airzone docs]: https://www.home-assistant.io/integrations/airzone/
+        [alexa_devices docs]: https://www.home-assistant.io/integrations/alexa_devices/
+        [any_list docs]: https://www.home-assistant.io/integrations/any_list/
+        [asuswrt docs]: https://www.home-assistant.io/integrations/asuswrt/
+        [cloud docs]: https://www.home-assistant.io/integrations/cloud/
+        [comelit docs]: https://www.home-assistant.io/integrations/comelit/
+        [emulated_kasa docs]: https://www.home-assistant.io/integrations/emulated_kasa/
+        [esphome docs]: https://www.home-assistant.io/integrations/esphome/
+        [fujitsu_infrared docs]: https://www.home-assistant.io/integrations/fujitsu_infrared/
+        [google_assistant docs]: https://www.home-assistant.io/integrations/google_assistant/
+        [hp_printer docs]: https://www.home-assistant.io/integrations/hp_printer/
+        [laundrify docs]: https://www.home-assistant.io/integrations/laundrify/
+        [melcloud_home docs]: https://www.home-assistant.io/integrations/melcloud_home/
+        [midea docs]: https://www.home-assistant.io/integrations/midea/
+        [mqtt docs]: https://www.home-assistant.io/integrations/mqtt/
+        [onedrive docs]: https://www.home-assistant.io/integrations/onedrive/
+        [onedrive_for_business docs]: https://www.home-assistant.io/integrations/onedrive_for_business/
+        [onvif docs]: https://www.home-assistant.io/integrations/onvif/
+        [point docs]: https://www.home-assistant.io/integrations/point/
+        [sense docs]: https://www.home-assistant.io/integrations/sense/
+        [smlight docs]: https://www.home-assistant.io/integrations/smlight/
+        [vitesy docs]: https://www.home-assistant.io/integrations/vitesy/
+        [webdav docs]: https://www.home-assistant.io/integrations/webdav/
+packaged_at: 2026-12-17T03:45:26.655805873Z
 reviews:
     - id: 24387
       source:
@@ -29,7 +132,7 @@ reviews:
       fingerprint: sha256:bdffe28497b94619a49dbe40389b0043842ab9396ea68a69509a4b31d06986ac
       application_version: 2026.11.3
       lpk_sha256: d3077c90427ce526f489ce7c5b4163a36ff01de8e8e10ed8405c545778cc766b
-      status: waiting
+      status: approved
       created_at: 2026-11-30T08:09:05.024Z
       submitted_at: 2026-11-30T08:09:04.978817321Z
-      checked_at: 2026-11-30T08:09:04.978817873Z
+      checked_at: 2026-12-17T03:39:45.702064867Z
