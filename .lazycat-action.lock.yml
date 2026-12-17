@@ -6,7 +6,7 @@ source:
     revision: 9bb855bb1b7c3ac0427c71e3f6a77af9b6a27dcd
     tag: 2026.12.2
 fingerprint: sha256:fa6275a0032df6e96fc27af3a4de9e4197cf6f35e9a02d4c3247f68523c5313c
-status: packaged
+status: submitted
 images:
     - id: homeassistant
       source_ref: ghcr.io/home-assistant/home-assistant:2026.12.2@sha256:43ce996bc9aa97a742da4b48b864875d2c8254cf2ff5836abbcb091ed9e629ac
@@ -136,3 +136,17 @@ reviews:
       created_at: 2026-11-30T08:09:05.024Z
       submitted_at: 2026-11-30T08:09:04.978817321Z
       checked_at: 2026-12-17T03:39:45.702064867Z
+    - id: 25577
+      source:
+        kind: git
+        version: 2026.12.2
+        ref: refs/tags/2026.12.2
+        revision: 9bb855bb1b7c3ac0427c71e3f6a77af9b6a27dcd
+        tag: 2026.12.2
+      fingerprint: sha256:fa6275a0032df6e96fc27af3a4de9e4197cf6f35e9a02d4c3247f68523c5313c
+      application_version: 2026.12.2
+      lpk_sha256: 160496786dd9f4aa7590c91199856f2142ea8cf69584733e70d4645a35503c72
+      status: waiting
+      created_at: 2026-12-17T03:45:47.766Z
+      submitted_at: 2026-12-17T03:45:47.939148534Z
+      checked_at: 2026-12-17T03:45:47.939149262Z
