@@ -1,126 +1,144 @@
 version: 2
 source:
     kind: git
-    version: 2026.12.2
-    ref: refs/tags/2026.12.2
-    revision: 9bb855bb1b7c3ac0427c71e3f6a77af9b6a27dcd
-    tag: 2026.12.2
-fingerprint: sha256:fa6275a0032df6e96fc27af3a4de9e4197cf6f35e9a02d4c3247f68523c5313c
-status: submitted
+    version: 2026.12.3
+    ref: refs/tags/2026.12.3
+    revision: 88cf139e2cae5a6b00e7c4ee747b0cf28178b572
+    tag: 2026.12.3
+fingerprint: sha256:3bf61f68aa4027deecd579963f731d494903ec93c6a29f80cb62bd233e4e9d22
+status: packaged
 images:
     - id: homeassistant
-      source_ref: ghcr.io/home-assistant/home-assistant:2026.12.2@sha256:43ce996bc9aa97a742da4b48b864875d2c8254cf2ff5836abbcb091ed9e629ac
-      source_digest: sha256:43ce996bc9aa97a742da4b48b864875d2c8254cf2ff5836abbcb091ed9e629ac
-      runtime_ref: registry.lazycat.cloud/peter/home-assistant/home-assistant:dc002b27695068bd
+      source_ref: ghcr.io/home-assistant/home-assistant:2026.12.3@sha256:c4db5b6ae253e6484e896265cce937feb9abfa4e89eb5b27e744f5fa04d24aeb
+      source_digest: sha256:c4db5b6ae253e6484e896265cce937feb9abfa4e89eb5b27e744f5fa04d24aeb
+      runtime_ref: registry.lazycat.cloud/peter/home-assistant/home-assistant:cc7c958e2d2d9636
 application:
     package: iamxiaoe.lzcapp.homeassistant
-    version: 2026.12.2
-    lpk_sha256: 160496786dd9f4aa7590c91199856f2142ea8cf69584733e70d4645a35503c72
+    version: 2026.12.3
+    lpk_sha256: 9cce3a4599f29178be927e50da88384bae510d99cf7722ffa993c15a0d7416b3
     changelog: |-
-        Upstream 2026.12.2
-        - Fix deprecated climate attribute use in Fujitsu Infrared ([@epenet] - [#197385]) ([fujitsu_infrared docs])
-        - Bump onvif_parsers to 3.3.1 ([@jterrace] - [#195187]) ([onvif docs]) (dependency)
-        - Fix Minut Point device version fields ([@BookCatKid] - [#196774]) ([point docs])
-        - Bump aiohpprinter to 3.8.0 ([@chemelli74] - [#197200]) ([hp_printer docs]) (dependency)
-        - Bump pysmlight to v0.6.3 ([@tl-sl] - [#196942]) ([smlight docs]) (dependency)
-        - Bump sense-energy to 0.15.1 ([@kbickar] - [#197034]) ([emulated_kasa docs]) ([sense docs]) (dependency)
-        - Bump aioanylist to 1.0.4 ([@BookCatKid] - [#196987]) ([any_list docs]) (dependency)
-        - Update aioairzone to v1.1.2 ([@Noltari] - [#195359]) ([airzone docs]) (dependency)
-        - Bump aioairzone to 1.1.3 ([@Noltari] - [#196124]) ([airzone docs]) (dependency)
-        - Update aioairzone to v1.2.0 ([@Noltari] - [#196835]) ([airzone docs]) (dependency)
-        - Update aioairzone to v1.2.1 ([@Noltari] - [#197325]) ([airzone docs]) (dependency)
-        - Fix deprecated water heater attribute use in Google Assistant ([@epenet] - [#197384]) ([google_assistant docs])
-        - Don't cancel pending Google sync when sending a notification ([@javitonino] - [#197514]) ([google_assistant docs])
-        - Bump onedrive-personal-sdk to 0.2.1 ([@zweckj] - [#197546]) ([onedrive docs]) ([onedrive_for_business docs]) (dependency)
-        - Bump aioamazondevices to 18.1.0 ([@chemelli74] - [#197549]) ([alexa_devices docs]) (dependency)
-        - Bump aiowebdav2 to 1.0.4 ([@jpbede] - [#197570]) ([webdav docs]) (dependency)
-        - Try to resync devices on 404 when reporting state ([@javitonino] - [#197513]) ([cloud docs])
-        - Bump asusrouter to 1.21.4 ([@Vaskivskyi] - [#197333]) ([asuswrt docs])
-        - Bump aiohpprinter to 3.9.0 ([@chemelli74] - [#197695]) ([hp_printer docs]) (dependency)
-        - Bump midea-local to 15.5.0 ([@chemelli74] - [#197694]) ([midea docs]) (dependency)
-        - Bump aiovitesy to 1.4.9 ([@chemelli74] - [#197692]) ([vitesy docs]) (dependency)
-        - Bump aiocomelit to 3.0.2 ([@chemelli74] - [#197693]) ([comelit docs]) (dependency)
-        - Use own client session in MELCloud Home ([@erwindouna] - [#197682]) ([melcloud_home docs])
-        - Default zero ESPHome voice volume_multiplier to 1.0 ([@TrueWLAN] - [#194857]) ([esphome docs])
-        - Stop tracking a deleted disabled MQTT entity ([@jbouwh] - [#197678]) ([mqtt docs])
-        - Update MQTT entity discovery data only after an accepted update ([@jbouwh] - [#197679]) ([mqtt docs])
-        - Fix laundrify reauth flow not storing the new access token ([@xLarry] - [#197405]) ([laundrify docs])
-        - Fix MQTT device discovery skipping components after a queued update ([@jbouwh] - [#197663]) ([mqtt docs])
-        - Keep the MQTT device while it has disabled entities ([@jbouwh] - [#197676]) ([mqtt docs])
-        - Bump aioamazondevices to 18.1.2 ([@chemelli74] - [#197764]) ([alexa_devices docs]) (dependency)
-        - Use meteorjson as a drop-in replacement for orjson ([@frenck] - [#197772]) (dependency)
+        Upstream 2026.12.3
+        - Bump aioswitcher to 6.8.1 ([@thecode] - [#197797]) ([switcher_kis docs]) (dependency)
+        - Name the wake word to the Voice app only when it can verify it ([@synesthesiam] - [#196758]) ([voice_support docs])
+        - Only add PLAY_MEDIA to appropriate devices in Alexa Devices ([@jamesonuk] - [#196967]) ([alexa_devices docs])
+        - Switch brightness property between LogoLED and LightLED ([@dgomes] - [#196879]) ([v2c docs])
+        - Skip template section with a blueprint error ([@emontnemery] - [#197671]) ([template docs])
+        - Fix Emby entity name fallback ([@mezz64] - [#197002]) ([emby docs])
+        - Treat an unspecified ESPHome RF frequency range as any frequency ([@kbx81] - [#197459]) ([esphome docs])
+        - Fix firmware update progress in devolo Home Network ([@Shutgun] - [#197733]) ([devolo_home_network docs])
+        - Keep last SmartTub data through aiohttp client errors ([@mdz] - [#197482]) ([smarttub docs])
+        - Return the browsed identifier from the iCloud media source ([@varunbhandarii] - [#197417]) ([icloud docs])
+        - Raise a browse error when Roon rejects a stale browse item key ([@varunbhandarii] - [#197495]) ([roon docs])
+        - Pass the deep standby option to the Enigma2 device ([@varunbhandarii] - [#197416]) ([enigma2 docs])
+        - Return no PrusaLink preview image when the printer does not find it ([@varunbhandarii] - [#197496]) ([prusalink docs])
+        - Avoid signing public uploaded image URLs ([@BookCatKid] - [#197033]) ([media_player docs])
+        - Handle missing runtime_data from forecast solar energy ([@andrew-codechimp] - [#197168]) ([forecast_solar docs])
+        - Recognize Arabic question mark for continue conversation ([@loydlobo7] - [#197536]) ([conversation docs])
+        - Use the update listener to reload Google Generative AI after reauth ([@martin-s-a] - [#196826]) ([google_generative_ai_conversation docs])
+        - Skip ignored entries in ZBT-1/ZBT-2 USB port event callback ([@eddarmitage] - [#195673]) ([homeassistant_connect_zbt2 docs]) ([homeassistant_sky_connect docs])
+        - Fix Plex account setup failing when a discovered server is ignored ([@jaeminbird] - [#195251]) ([plex docs])
+        - Fix Synology DSM 2SA step crashing when the flow is reopened ([@hereiszepedro] - [#196951]) ([synology_dsm docs])
+        - Raise HomeAssistantError on CalDAV get_events errors ([@guilhermekardoso] - [#196993]) ([caldav docs])
+        - Restore the generic thermostat preset temperature when a target is set ([@cpruijsen] - [#197195]) ([generic_thermostat docs])
+        - Stop integrating Riemann sum sensor while Home Assistant is stopping ([@chandak-Shubham] - [#197172]) ([integration docs])
+        - Start Dexcom reauth on account error during data update ([@twiesing] - [#197805]) ([dexcom docs])
+        - Only offer the Google Assistant camera stream when the camera has HLS ([@alexdonzel] - [#197350]) ([alexa docs]) ([google_assistant docs])
+        - Only offer the Alexa HLS camera stream when the camera has HLS ([@alexdonzel] - [#197372]) ([alexa docs])
+        - Handle network errors in the xiaomi_miio update ([@Nghiauet] - [#194441]) ([xiaomi_miio docs])
+        - Bump aioshelly to 14.8.1 ([@thecode] - [#197891]) ([shelly docs]) (dependency)
+        - Bump frontend to 20261125.6 ([@bramkragten] - [#197893]) ([frontend docs]) (dependency)
+        - Bump aioamazondevices to 18.2.1 ([@chemelli74] - [#197865]) ([alexa_devices docs]) (dependency)
+        - Bump aiohpprinter to 3.9.1 ([@chemelli74] - [#197866]) ([hp_printer docs]) (dependency)
+        - Bump aiovitesy to 1.4.10 ([@chemelli74] - [#197867]) ([vitesy docs]) (dependency)
+        - Bump aiocomelit to 3.0.3 ([@chemelli74] - [#197869]) ([comelit docs]) (dependency)
+        - Bump aiovodafone to 3.3.15 ([@chemelli74] - [#197870]) ([vodafone_station docs]) (dependency)
+        - Bump aiowebostv to 2.0.2 ([@thecode] - [#197885]) ([webostv docs]) (dependency)
+        - Bump reolink_aio to 0.23.4 ([@starkillerOG] - [#197898]) ([reolink docs]) (dependency)
+        - Bump deebot-client to 18.8.0 ([@erwindouna] - [#194608]) ([ecovacs docs]) (dependency)
+        - Bump deebot-client to 18.9.0 ([@edenhaus] - [#197899]) ([ecovacs docs]) (dependency)
+        - Explain Bluetooth proxy in Shelly options flow ([@thecode] - [#197948]) ([shelly docs])
+        - Use selected firmware channel from SMLIGHT SLZB-OS ([@tl-sl] - [#197964]) ([smlight docs])
+        - Bump sofar-modbus to 0.33.0 ([@darkrain-nl] - [#197994]) ([sofar docs]) (dependency)
+        - Bump meteoalarmapi to 0.9.0 ([@mastermc0] - [#194721]) ([meteoalarm docs]) (breaking-change)
+        - Bump meteoalarmapi to 0.11.0 ([@mastermc0] - [#197941]) ([meteoalarm docs]) (dependency)
+        - Clear Shelly CoIoT repair on first push update after setup ([@InterferencePattern] - [#197715]) ([shelly docs])
+        - Reconnect a silent Sofar link ([@darkrain-nl] - [#198000]) ([sofar docs])
+        - Bump aiowebostv to 2.0.3 ([@thecode] - [#198048]) ([webostv docs]) (dependency)
+        - Bump pyomie to 1.2.2 ([@luuuis] - [#198068]) ([omie docs]) (dependency)
+        - Bump arcam-fmj to 3.3.0 ([@elupus] - [#198022]) ([arcam_fmj docs]) (dependency)
+        - Bump ring-doorbell to 0.11.0 ([@balloobbot] - [#197628]) ([ring docs]) (dependency)
+        - Bump ring-doorbell to 0.11.1 for push registration recovery ([@balloob] - [#198014]) ([ring docs]) (dependency)
+        - Bump sofar-modbus to 0.33.1 ([@darkrain-nl] - [#198085]) ([sofar docs]) (dependency)
+        - Bump pydaikin to 2.24.3 ([@fredrike] - [#198103]) ([daikin docs]) (dependency)
+        - Show the stored workday custom holidays in the options form ([@varunbhandarii] - [#197494]) ([workday docs])
+        - Bump pysmarty2 to 0.10.4 ([@martinssipenko] - [#198113]) ([smarty docs]) (dependency)
+        - Drop null enum values from Google Generative AI tool schemas ([@martin-s-a] - [#196824]) ([google_generative_ai_conversation docs])
+        - Keep reloading automations when one fails to unload ([@martin-s-a] - [#196828]) ([automation docs])
+        - Fix go2rtc race dropping WebRTC candidates sent during stream sync ([@dermotduffy] - [#197236]) ([go2rtc docs])
+        - Fix Supervisor update entity stuck in progress after failed update ([@balloob] - [#198015]) ([hassio docs])
+        - Fix SkyConnect hardware page failing when a ZBT-1 is ignored ([@jaeminbird] - [#198192]) ([homeassistant_sky_connect docs])
+        - Mark offline TP-Link hub children unavailable ([@rytilahti] - [#198059]) ([tplink docs])
+        - Keep linked sensors out of the stored HomeKit options ([@RaHehl] - [#196984]) ([homekit docs])
+        - Fix EnOcean light turn_off leaving the dimmer on ([@henningkerstan] - [#198084]) ([enocean docs])
+        - Fix emulated Hue brightness feedback for covers ([@pipesmoker300] - [#197972]) ([emulated_hue docs])
+        - Add Malay (Bahasa Melayu) language ([@zubir2k] - [#198027])
+        - Use the newest ready recording in Ring camera history ([@thomasgregg] - [#195890]) ([ring docs])
+        - Skip updating available Squeezebox players during discovery ([@niklasdoerfler] - [#196768]) ([squeezebox docs])
+        - Base Emby entity availability on the server connection ([@mezz64] - [#197003]) ([emby docs])
+        - Fix Fully Kiosk MQTT discovery for compact deviceID payloads ([@8666] - [#197190]) ([fully_kiosk docs])
+        - Report Withings API errors as failed updates, not unexpected errors ([@varunbhandarii] - [#197856]) ([withings docs])
+        - Keep the Tesla Fleet export rule when the energy site omits it ([@varunbhandarii] - [#197857]) ([tesla_fleet docs])
+        - Update host on DHCP discovery in Palazzetti ([@dotvav] - [#197977]) ([palazzetti docs])
+        - Bump sofar-modbus to 0.33.2 ([@darkrain-nl] - [#198216]) ([sofar docs]) (dependency)
+        - Fix MySensors device removal for unloaded entries and stale devices ([@MartinHjelmare] - [#198073]) ([mysensors docs])
+        - Handle OSError during GoodWe setup as ConfigEntryNotReady ([@Yaraill] - [#198154]) ([goodwe docs])
+        - Allow ignored Victron BLE devices to be set up from the user flow ([@jaeminbird] - [#198200]) ([victron_ble docs])
+        - Load cached Roborock maps and defer API check when offline on startup ([@benrafshoon] - [#198054]) ([roborock docs])
+        - Handle Freebox disks and partitions that disappear ([@FredM67] - [#196936]) ([freebox docs])
+        - Render translated service errors before raising them to a caller thread ([@Humper] - [#197744]) ([python_script docs])
+        - Fix Lyric min/max temperature to follow the HVAC mode ([@Steve-Swingler] - [#196890]) ([lyric docs])
+        - Allow changing Enigma2 options while the receiver is unreachable ([@the-cyberspace] - [#197886]) ([enigma2 docs])
+        - Ignore the all-zero Refoss frame sent after a device reboot ([@udivankin] - [#197737]) ([refoss docs])
+        - Dynamically add Palazzetti temperature sensors discovered after setup ([@dotvav] - [#196949]) ([palazzetti docs])
+        - Add FGLair devices that come online after setup ([@fdcastel] - [#197412]) ([fujitsu_fglair docs])
+        - Raise translated errors for failed Hive commands ([@dsumeet14] - [#197832]) ([hive docs])
+        - Re-poll Sonos media position after transport changes ([@PeteRager] - [#197784]) ([sonos docs])
+        - Fix Anthropic repair flow for multiple subentries ([@Shulyaka] - [#196925]) ([anthropic docs])
+        - Stop Assist runs with blank text before the conversation agent ([@cpruijsen] - [#197981]) ([assist_pipeline docs])
+        - Don't resolve a kept Z-Wave JS device to the replacement node ([@MartinHjelmare] - [#197883]) ([zwave_js docs])
+        - Sort Marketplace releases newest first ([@marcomsousa] - [#197922]) ([marketplace docs])
+        - Don't block script.turn_on when the script mode refuses the run ([@akilhassane] - [#197402]) ([script docs])
+        - Check the Victron BLE key against the latest advertisement ([@varunbhandarii] - [#197838]) ([victron_ble docs])
+        - Key System Bridge battery sensors on their serial ([@timmo001] - [#198225]) ([system_bridge docs])
+        - Retry transient token errors in Volvo integration ([@thomasddn] - [#198253]) ([volvo docs])
+        - Fix restoring BTHome timestamp sensors ([@michaeltandy] - [#197998]) ([bthome docs])
+        - Fix Shelly thermostat setpoint change reloading the entry ([@thecode] - [#198278]) ([shelly docs])
+        - Add missing Miele steam oven, dishwasher and hood codes ([@steven-cardini] - [#198046]) ([miele docs])
+        - Unsubscribe the registry hook of a removed MQTT entity ([@jbouwh] - [#198247]) ([mqtt docs])
+        - Retry FRITZ!Box Tools setup on timeouts and parse errors ([@jvilhuber] - [#197930]) ([fritz docs])
+        - Fix Starlink entities going unavailable on slow dish replies ([@mastermc0] - [#196961]) ([starlink docs])
+        - Add the missing state for the Tractive scratch status sensor ([@bieniu] - [#198130]) ([tractive docs])
+        - Bump pydaikin to 2.24.4 ([@thorstenhornung1] - [#198350]) ([daikin docs]) (dependency)
+        - Exclude database files in config subdirectories from backups ([@iulianmac] - [#198148]) ([backup docs])
+        - Bump pylamarzocco to 2.6.1 ([@zweckj] - [#198440]) ([lamarzocco docs]) (dependency)
+        - Do not return duplicate days for daily forecasts ([@jdejaegh] - [#198435]) ([irm_kmi docs])
+        - Bump holidays to 0.111 ([@gjohansson-ST] - [#196487]) ([holiday docs]) ([workday docs]) (dependency)
+        - Bump pyjvcprojector to 2.2.0 ([@SteveEasley] - [#198459]) ([jvc_projector docs]) (dependency)
+        - Raise a translated error when a Sofar button or select write fails ([@darkrain-nl] - [#198520]) ([sofar docs])
+        - Retry JVC Projector setup when the projector is unreachable ([@SteveEasley] - [#198460]) ([jvc_projector docs])
+        - Restore HmIP-WGTC temperature and humidity sensors in HomematicIP Cloud ([@lackas] - [#198362]) ([homematicip_cloud docs])
+        - Fix Telegram bot actions on notify entities of an unloaded bot ([@Rustam751] - [#198477]) ([telegram_bot docs])
+        - Bump pyjvcprojector to 2.2.1 ([@SteveEasley] - [#198659]) ([jvc_projector docs]) (dependency)
+        - Bump pysqueezebox to 0.14.2 ([@rajlaud] - [#198643]) ([squeezebox docs]) (dependency)
+        - Bump pydaikin to 2.26.0 ([@thorstenhornung1] - [#198738]) ([daikin docs]) (dependency)
+        - Send at least 1% brightness to Bond lights ([@briandconnelly] - [#198838]) ([bond docs])
+        - Bump electrolux-group-developer-sdk to 0.7.2 ([@giovesoft] - [#198836]) ([electrolux docs]) (dependency)
+        - Clean up cancelled Victron GX setup ([@tomer-w] - [#198852]) ([victron_gx docs])
+        - Fix inverted Eco preset reporting for YoLink thermostats ([@matrixd2] - [#198797]) ([yolink docs])
+        - Leave Broadlink RF learning mode when no code is learned ([@DAB-LABS] - [#198741]) ([broa
 
-        [#194857]: https://github.com/home-assistant/core/pull/194857
-        [#195187]: https://github.com/home-assistant/core/pull/195187
-        [#195359]: https://github.com/home-assistant/core/pull/195359
-        [#196124]: https://github.com/home-assistant/core/pull/196124
-        [#196774]: https://github.com/home-assistant/core/pull/196774
-        [#196835]: https://github.com/home-assistant/core/pull/196835
-        [#196942]: https://github.com/home-assistant/core/pull/196942
-        [#196987]: https://github.com/home-assistant/core/pull/196987
-        [#197034]: https://github.com/home-assistant/core/pull/197034
-        [#197200]: https://github.com/home-assistant/core/pull/197200
-        [#197325]: https://github.com/home-assistant/core/pull/197325
-        [#197333]: https://github.com/home-assistant/core/pull/197333
-        [#197384]: https://github.com/home-assistant/core/pull/197384
-        [#197385]: https://github.com/home-assistant/core/pull/197385
-        [#197405]: https://github.com/home-assistant/core/pull/197405
-        [#197513]: https://github.com/home-assistant/core/pull/197513
-        [#197514]: https://github.com/home-assistant/core/pull/197514
-        [#197546]: https://github.com/home-assistant/core/pull/197546
-        [#197549]: https://github.com/home-assistant/core/pull/197549
-        [#197570]: https://github.com/home-assistant/core/pull/197570
-        [#197663]: https://github.com/home-assistant/core/pull/197663
-        [#197676]: https://github.com/home-assistant/core/pull/197676
-        [#197678]: https://github.com/home-assistant/core/pull/197678
-        [#197679]: https://github.com/home-assistant/core/pull/197679
-        [#197682]: https://github.com/home-assistant/core/pull/197682
-        [#197692]: https://github.com/home-assistant/core/pull/197692
-        [#197693]: https://github.com/home-assistant/core/pull/197693
-        [#197694]: https://github.com/home-assistant/core/pull/197694
-        [#197695]: https://github.com/home-assistant/core/pull/197695
-        [#197764]: https://github.com/home-assistant/core/pull/197764
-        [#197772]: https://github.com/home-assistant/core/pull/197772
-        [@BookCatKid]: https://github.com/BookCatKid
-        [@Noltari]: https://github.com/Noltari
-        [@TrueWLAN]: https://github.com/TrueWLAN
-        [@Vaskivskyi]: https://github.com/Vaskivskyi
-        [@chemelli74]: https://github.com/chemelli74
-        [@epenet]: https://github.com/epenet
-        [@erwindouna]: https://github.com/erwindouna
-        [@frenck]: https://github.com/frenck
-        [@javitonino]: https://github.com/javitonino
-        [@jbouwh]: https://github.com/jbouwh
-        [@jpbede]: https://github.com/jpbede
-        [@jterrace]: https://github.com/jterrace
-        [@kbickar]: https://github.com/kbickar
-        [@tl-sl]: https://github.com/tl-sl
-        [@xLarry]: https://github.com/xLarry
-        [@zweckj]: https://github.com/zweckj
-        [airzone docs]: https://www.home-assistant.io/integrations/airzone/
-        [alexa_devices docs]: https://www.home-assistant.io/integrations/alexa_devices/
-        [any_list docs]: https://www.home-assistant.io/integrations/any_list/
-        [asuswrt docs]: https://www.home-assistant.io/integrations/asuswrt/
-        [cloud docs]: https://www.home-assistant.io/integrations/cloud/
-        [comelit docs]: https://www.home-assistant.io/integrations/comelit/
-        [emulated_kasa docs]: https://www.home-assistant.io/integrations/emulated_kasa/
-        [esphome docs]: https://www.home-assistant.io/integrations/esphome/
-        [fujitsu_infrared docs]: https://www.home-assistant.io/integrations/fujitsu_infrared/
-        [google_assistant docs]: https://www.home-assistant.io/integrations/google_assistant/
-        [hp_printer docs]: https://www.home-assistant.io/integrations/hp_printer/
-        [laundrify docs]: https://www.home-assistant.io/integrations/laundrify/
-        [melcloud_home docs]: https://www.home-assistant.io/integrations/melcloud_home/
-        [midea docs]: https://www.home-assistant.io/integrations/midea/
-        [mqtt docs]: https://www.home-assistant.io/integrations/mqtt/
-        [onedrive docs]: https://www.home-assistant.io/integrations/onedrive/
-        [onedrive_for_business docs]: https://www.home-assistant.io/integrations/onedrive_for_business/
-        [onvif docs]: https://www.home-assistant.io/integrations/onvif/
-        [point docs]: https://www.home-assistant.io/integrations/point/
-        [sense docs]: https://www.home-assistant.io/integrations/sense/
-        [smlight docs]: https://www.home-assistant.io/integrations/smlight/
-        [vitesy docs]: https://www.home-assistant.io/integrations/vitesy/
-        [webdav docs]: https://www.home-assistant.io/integrations/webdav/
-packaged_at: 2026-12-17T03:45:26.655805873Z
+        …
+packaged_at: 2026-12-20T10:33:33.685577263Z
 reviews:
     - id: 24387
       source:

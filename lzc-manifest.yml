@@ -85,8 +85,8 @@ application:
         - src: file:///lzcapp/pkg/content/lazycat-injects/ha-confirm.js
 services:
   homeassistant:
-    # upstream: ghcr.io/home-assistant/home-assistant:2026.12.2@sha256:43ce996bc9aa97a742da4b48b864875d2c8254cf2ff5836abbcb091ed9e629ac
-    image: registry.lazycat.cloud/peter/home-assistant/home-assistant:dc002b27695068bd
+    # upstream: ghcr.io/home-assistant/home-assistant:2026.12.3@sha256:c4db5b6ae253e6484e896265cce937feb9abfa4e89eb5b27e744f5fa04d24aeb
+    image: registry.lazycat.cloud/peter/home-assistant/home-assistant:cc7c958e2d2d9636
     network_mode: host
     netadmin: true
     binds:
